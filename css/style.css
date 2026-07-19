@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #0E1A24;
+  --panel: #142530;
+  --panel-2: #182b38;
+  --line: rgba(255,255,255,0.07);
+  --text: #E7EEF2;
+  --muted: #8CA3B0;
+  --gold: #D9B23A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; }
+body { min-height: 100vh; position: relative; }
+button { font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+.grid-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+}
+
+/* Site header */
+.site-header { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--line); max-width: 1080px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; cursor: pointer; }
+.brand-mark { width: 26px; height: 26px; border: 2px solid var(--gold); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+.brand-domain { color: var(--muted); font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+
+.app-inner { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 28px 24px 80px; }
+
+/* Breadcrumb */
+.crumb { display: flex; align-items: center; gap: 6px; margin-bottom: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; flex-wrap: wrap; }
+.crumb-item { background: none; border: none; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 4px; font-size: 12px; }
+.crumb-item:hover { color: var(--text); background: var(--panel); }
+.crumb-current { color: var(--accent, var(--text)); }
+.crumb-sep { color: var(--line); }
+
+/* Hero */
+.hero { margin-bottom: 40px; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 5px 10px; border-radius: 20px; margin-bottom: 18px; }
+.hero-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.05; margin: 0 0 12px; }
+.hero-dot { color: var(--gold); }
+.hero-sub { color: var(--muted); font-size: 15px; max-width: 560px; line-height: 1.6; margin: 0; }
+
+.screen { animation: fadein 0.25s ease; }
+@keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Corner frame - signature element */
+.corner-frame { position: relative; padding: 2px; }
+.cf-corner { position: absolute; width: 12px; height: 12px; pointer-events: none; opacity: 0.9; }
+.cf-tl { top: 0; left: 0; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.cf-tr { top: 0; right: 0; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.cf-bl { bottom: 0; left: 0; border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.cf-br { bottom: 0; right: 0; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+
+/* Field grid */
+.field-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.field-card-btn { width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 20px; cursor: pointer; color: var(--text); transition: background 0.15s, transform 0.15s; display: flex; flex-direction: column; gap: 10px; }
+.field-card-btn:hover { background: var(--panel-2); transform: translateY(-2px); }
+.field-card-top { display: flex; justify-content: space-between; align-items: center; }
+.field-code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.1em; }
+.field-name { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; margin: 0; }
+.field-tagline { color: var(--muted); font-size: 13px; margin: 0; }
+.field-stat-row { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); display: flex; gap: 6px; margin-top: 4px; }
+.dot-sep { color: var(--line); }
+
+/* Back link */
+.back-link { background: none; border: none; color: var(--muted); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; margin-bottom: 20px; padding: 4px 0; }
+.back-link:hover { color: var(--accent); }
+
+/* Field screen */
+.field-header { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
+.field-header-icon { font-family: 'IBM Plex Mono', monospace; font-size: 22px; color: var(--accent); border: 2px solid var(--accent); border-radius: 6px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.screen-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; margin: 0; }
+.screen-title-muted { color: var(--muted); font-weight: 500; font-size: 16px; }
+.screen-sub { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+
+.level-track { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+.level-row { display: flex; align-items: center; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 16px 18px; cursor: pointer; text-align: left; color: var(--text); border-radius: 2px; transition: background 0.15s; width: 100%; }
+.level-row:hover { background: var(--panel-2); }
+.level-num { font-family: 'IBM Plex Mono', monospace; color: var(--accent); font-size: 13px; width: 24px; }
+.level-text { flex: 1; display: flex; flex-direction: column; }
+.level-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; }
+.level-desc { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.level-count { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+.level-chevron { color: var(--muted); }
+
+/* Course grid */
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 20px; }
+.course-card-btn { width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 16px; cursor: pointer; color: var(--text); display: flex; flex-direction: column; gap: 6px; transition: background 0.15s, transform 0.15s; position: relative; }
+.course-card-btn:hover { background: var(--panel-2); transform: translateY(-2px); }
+.course-code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--accent); }
+.course-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; }
+.course-meta { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--muted); }
+.course-ready-badge { position: absolute; top: 10px; right: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 2px 6px; border-radius: 10px; }
+
+/* Course screen */
+.course-header { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.course-header-code { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent); }
+.course-header-meta { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.tab-btn { background: none; border: none; color: var(--muted); padding: 10px 14px; font-size: 13.5px; font-weight: 600; font-family: 'Space Grotesk', sans-serif; display: flex; align-items: center; gap: 6px; cursor: pointer; border-bottom: 2px solid transparent; }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Lectures */
+.lecture-list { display: flex; flex-direction: column; gap: 2px; }
+.lecture-row { display: flex; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.lecture-n { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent); width: 24px; padding-top: 2px; flex-shrink: 0; }
+.lecture-text { display: flex; flex-direction: column; gap: 2px; }
+.lecture-title { font-weight: 600; font-size: 14px; }
+.lecture-summary { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+/* Coming soon */
+.coming-soon { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 40px 0; max-width: 460px; }
+.coming-soon-badge { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 4px 10px; border-radius: 20px; }
+.coming-soon p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+.btn-outline { background: none; border: 1px solid var(--line); color: var(--text); padding: 8px 14px; border-radius: 3px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn-outline:hover { border-color: var(--muted); }
+.btn-solid { background: var(--accent); border: none; color: #0E1A24; padding: 10px 18px; border-radius: 3px; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+.btn-solid:hover { filter: brightness(1.08); }
+
+/* Quiz setup */
+.quiz-setup { display: flex; flex-direction: column; gap: 16px; max-width: 420px; padding: 10px 0; }
+.quiz-setup-text { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0; }
+.count-picker { display: flex; gap: 8px; }
+.count-chip { background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 8px 14px; border-radius: 3px; font-family: 'IBM Plex Mono', monospace; cursor: pointer; }
+.count-chip.active { border-color: var(--accent); color: var(--accent); }
+.best-score { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+
+/* Quiz active */
+.quiz-active { max-width: 620px; }
+.quiz-ruler { display: flex; gap: 3px; margin-bottom: 8px; }
+.ruler-tick { flex: 1; height: 4px; background: var(--line); border-radius: 2px; }
+.ruler-tick.done, .ruler-tick.now { background: var(--accent); }
+.quiz-progress-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+.quiz-question { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; margin: 14px 0 20px; line-height: 1.4; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-option { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 13px 14px; border-radius: 3px; cursor: pointer; font-size: 14px; width: 100%; }
+.quiz-option:hover:not(:disabled) { border-color: var(--accent); }
+.quiz-option:disabled { cursor: default; }
+.quiz-option.correct { border-color: #3FA772; background: rgba(63,167,114,0.12); }
+.quiz-option.incorrect { border-color: #d9724a; background: rgba(217,114,74,0.12); }
+.opt-letter { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); width: 16px; flex-shrink: 0; }
+.opt-icon { margin-left: auto; flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; }
+.quiz-explain { margin-top: 18px; background: var(--panel); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 2px; display: flex; flex-direction: column; gap: 12px; }
+.quiz-explain p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+
+/* Quiz result */
+.quiz-result { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px 0; }
+.result-score { font-family: 'Space Grotesk', sans-serif; font-size: 34px; margin: 8px 0 0; }
+.result-pct { color: var(--muted); margin: 0 0 10px; }
+.result-new-best { color: #3FA772; font-size: 13px; font-weight: 600; }
+.result-actions { margin-top: 10px; display: flex; gap: 10px; }
+
+/* Footer */
+.site-footer { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 24px 24px 40px; color: var(--muted); font-size: 12px; font-family: 'IBM Plex Mono', monospace; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .hero-title { font-size: 30px; }
+  .field-grid, .course-grid { grid-template-columns: 1fr; }
+}

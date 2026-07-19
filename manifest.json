@@ -1,0 +1,10 @@
+{
+  "name": "CellCollege",
+  "short_name": "CellCollege",
+  "description": "Engineering practice questions across Chemical, Civil, Electrical, Mechanical and Computer Engineering.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E1A24",
+  "theme_color": "#0E1A24",
+  "icons": []
+}
